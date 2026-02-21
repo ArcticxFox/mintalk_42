@@ -6,13 +6,14 @@
 /*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/02 17:12:42 by ejones            #+#    #+#             */
-/*   Updated: 2026/02/14 19:45:32 by ejones           ###   ########.fr       */
+/*   Updated: 2026/02/21 17:10:50 by ejones           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+//-------client.c-------//
 #include "minitalk.h"
 
-static volatile sig_atomic_t	g_ack = 0;
+int	g_ack = 0;
 
 void	handler(int signum)
 {
@@ -27,7 +28,6 @@ void	send_bits(char chr, pid_t pid)
 	n = 0;
 	while (n < 8)
 	{
-		g_ack = 0;
 		if ((chr >> (7 - n)) & 1)
 			kill(pid, SIGUSR1);
 		else
@@ -35,7 +35,8 @@ void	send_bits(char chr, pid_t pid)
 		n++;
 		while (!g_ack)
 			pause();
-		usleep(10);
+		usleep(400);
+		g_ack = 0;
 	}
 }
 
@@ -70,17 +71,15 @@ int	check_pid(char *pid)
 int	main(int ac, char **av)
 {
 	pid_t				pid;
-	int					test;
 	struct sigaction	sa;
 
 	ft_bzero(&sa, sizeof(sa));
 	sa.sa_handler = &handler;
 	sigemptyset(&sa.sa_mask);
 	sigaction(SIGUSR2, &sa, NULL);
-	test = 1;
 	if (ac != 3 || check_pid(av[1]) == -2)
 	{
-		write(2, "Format : ./client < pid of server > < message >\n", 49);
+		write(2, "Format : ./client <pid of server> <message>\n", 49);
 		return (0);
 	}
 	pid = ft_atoi(av[1]);

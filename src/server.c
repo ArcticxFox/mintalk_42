@@ -6,14 +6,15 @@
 /*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/02 16:37:52 by ejones            #+#    #+#             */
-/*   Updated: 2026/02/14 19:48:37 by ejones           ###   ########.fr       */
+/*   Updated: 2026/02/21 16:52:46 by ejones           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 //-------server.c-------//
 #include "../header/minitalk.h"
 
-static volatile sig_atomic_t	g_bit = 0;
+// static volatile sig_atomic_t	g_bit = 0;
+int	g_bit = 0;
 
 static void	handler(int signum, siginfo_t *info, void *content)
 {
@@ -68,7 +69,7 @@ void	getstr(void)
 		str = ft_strjoin_m(str, &c);
 		if (c == '\0')
 		{
-			ft_printf("%s", str);
+			write(1, str, ft_strlen(str));
 			free(str);
 			str = NULL;
 		}
@@ -87,7 +88,7 @@ int	main(void)
 	sigaction(SIGUSR1, &sa, NULL);
 	sigaction(SIGUSR2, &sa, NULL);
 	ft_printf("PID : %d\n", getpid());
-	printf("waiting for message\n");
+	ft_printf("waiting for message\n");
 	while (1)
 	{
 		pause();
