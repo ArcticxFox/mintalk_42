@@ -6,7 +6,7 @@
 #    By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/02/02 17:32:15 by ejones            #+#    #+#              #
-#    Updated: 2026/02/18 15:11:31 by ejones           ###   ########.fr        #
+#    Updated: 2026/02/24 19:45:32 by ejones           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -43,12 +43,12 @@ $(OBJECT_DIR)/%.o: $(SRC_DIR)/%.c
 	@$(CC) $(CFLAGS) -c $< -o $@
 
 $(EXEC_ONE): $(UTILS) $(OBJ_SERV)
-	@echo "The server has been Compiled!!!!"
-	@$(CC) $(CFLAGS) -o $(EXEC_ONE) $(OBJ_SERV) $(UTILS)
+	@echo "The Server has been Compiled!!!!"
+	@$(CC) $(CFLAGS) -o $(EXEC_ONE) -O2 $(OBJ_SERV) $(UTILS)
 
 $(EXEC_TWO): $(UTILS) $(OBJ_CLIENT)
 	@echo "The Client is ready"
-	@$(CC) $(CFLAGS) -o $(EXEC_TWO) $(OBJ_CLIENT) $(UTILS)
+	@$(CC) $(CFLAGS) -o $(EXEC_TWO) -O2 $(OBJ_CLIENT) $(UTILS)
 
 $(UTILS):
 	@$(MAKE) -C libft
@@ -56,12 +56,12 @@ $(UTILS):
 bonus: $(UTILS) $(EXEC_ONE_BONUS) $(EXEC_TWO_BONUS)
 
 $(EXEC_ONE_BONUS): $(UTILS) $(OBJ_SERV_BONUS)
-	@echo "The server has been Compiled!!!!"
-	@$(CC) $(CFLAGS) -o $(EXEC_ONE_BONUS) $(OBJ_SERV_BONUS) $(UTILS)
+	@echo "The Server_bonus has been Compiled!!!!"
+	@$(CC) $(CFLAGS) -o $(EXEC_ONE_BONUS) -O2 $(OBJ_SERV_BONUS) $(UTILS)
 
 $(EXEC_TWO_BONUS): $(UTILS) $(OBJ_CLIENT_BONUS)
-	@echo "The Client is ready"
-	@$(CC) $(CFLAGS) -o $(EXEC_TWO_BONUS) $(OBJ_CLIENT_BONUS) $(UTILS)
+	@echo "The Client_bonus is ready"
+	@$(CC) $(CFLAGS) -o $(EXEC_TWO_BONUS) -O2 $(OBJ_CLIENT_BONUS) $(UTILS)
 
 clean:
 	@rm -rf $(OBJECT_DIR)

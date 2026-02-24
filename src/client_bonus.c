@@ -6,19 +6,23 @@
 /*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/17 21:37:11 by ejones            #+#    #+#             */
-/*   Updated: 2026/02/21 17:10:44 by ejones           ###   ########.fr       */
+/*   Updated: 2026/02/24 19:50:02 by ejones           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minitalk.h"
 
-static volatile sig_atomic_t	g_ack = 0;
+int	g_ack = 0;
 
 void	handler(int signum)
 {
 	g_ack = 1;
 	if (signum == SIGUSR1)
-		write(1, " message was received ✉️ \n", 31);
+	{
+		usleep(250000);
+		write(1, "\n#======== message was received ✉️  ========#\n", 50);
+		exit(0);
+	}
 }
 
 void	send_message(char *str, pid_t pid)

@@ -6,14 +6,12 @@
 /*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/02 16:37:52 by ejones            #+#    #+#             */
-/*   Updated: 2026/02/21 16:52:46 by ejones           ###   ########.fr       */
+/*   Updated: 2026/02/24 18:05:26 by ejones           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-//-------server.c-------//
 #include "../header/minitalk.h"
 
-// static volatile sig_atomic_t	g_bit = 0;
 int	g_bit = 0;
 
 static void	handler(int signum, siginfo_t *info, void *content)

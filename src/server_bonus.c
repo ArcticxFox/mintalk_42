@@ -6,40 +6,13 @@
 /*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/17 21:37:29 by ejones            #+#    #+#             */
-/*   Updated: 2026/02/21 17:07:09 by ejones           ###   ########.fr       */
+/*   Updated: 2026/02/24 19:52:20 by ejones           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../header/minitalk.h"
 
-static volatile sig_atomic_t	g_bit = 0;
-
-static void	handler(int signum, siginfo_t *info, void *content)
-{
-	static int	n = 0;
-	static int	bits = 0;
-
-	(void)content;
-	if (signum == SIGUSR1)
-		g_bit = 1;
-	else
-		g_bit = 0;
-
-	if (g_bit == 0 && bits < 8)
-		n ++;
-	else
-		n = 0;
-	bits ++;
-
-	if (bits >= 8 && n >= 8)
-	{
-		kill(info->si_pid, SIGUSR1);
-		n = 0;
-	}
-	if (bits == 8)
-		bits = 0;
-	kill(info->si_pid, SIGUSR2);
-}
+int	g_bit = 0;
 
 char	get_char(char c)
 {
@@ -47,6 +20,28 @@ char	get_char(char c)
 	if (g_bit == 1)
 		c |= 1;
 	return (c);
+}
+
+static void	handler(int signum, siginfo_t *info, void *content)
+{
+	static int	bits = 0;
+	static char	c = 0;
+
+	(void)content;
+	if (signum == SIGUSR1)
+		g_bit = 1;
+	else
+		g_bit = 0;
+	c = get_char(c);
+	bits ++;
+	if (bits >= 8)
+	{
+		if (c == 0)
+			kill(info->si_pid, SIGUSR1);
+		c = 0;
+		bits = 0;
+	}
+	kill(info->si_pid, SIGUSR2);
 }
 
 static char	*ft_strjoin_m(char *s1, char const *s2)
